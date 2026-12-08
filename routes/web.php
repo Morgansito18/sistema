@@ -2,6 +2,14 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TwoFactorController;
+
+Route::get('/two-factor', [TwoFactorController::class, 'show'])
+    ->name('two-factor.show');
+
+Route::post('/two-factor', [TwoFactorController::class, 'verify'])
+    ->middleware('throttle:6,1')
+    ->name('two-factor.verify');
 
 Route::get('/', function () {
     return view('welcome');
